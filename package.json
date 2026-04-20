@@ -1,0 +1,27 @@
+{
+  "name": "card-news",
+  "version": "1.0.0",
+  "description": "AI 기반 인스타그램 카드뉴스 자동 생성 파이프라인 (1080x1350px, 8~10장)",
+  "type": "module",
+  "main": "run.mjs",
+  "scripts": {
+    "run": "node run.mjs",
+    "extract": "node extract.mjs",
+    "build": "node build.mjs",
+    "screenshot": "node screenshot.mjs",
+    "upload": "node upload.mjs",
+    "server": "node server.mjs",
+    "archive": "node archive.mjs",
+    "gallery": "node gallery.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "node-fetch": "^3.3.2",
+    "playwright": "^1.48.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

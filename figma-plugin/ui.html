@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Segoe UI', sans-serif; font-size: 12px; margin: 14px; color: #222; }
+  h3 { margin: 0 0 4px; font-size: 13px; }
+  p.desc { color: #666; margin: 0 0 12px; }
+  label { display: block; margin-top: 10px; font-weight: 600; font-size: 11px; color: #333; }
+  input { width: 100%; padding: 7px 9px; box-sizing: border-box; border: 1px solid #d0d0d0; border-radius: 6px; margin-top: 4px; font-size: 12px; font-family: inherit; }
+  input:focus { outline: 2px solid #18a0fb; outline-offset: -1px; border-color: transparent; }
+  .row { display: flex; gap: 8px; }
+  .row > div { flex: 1; }
+  button { margin-top: 16px; width: 100%; padding: 10px; background: #18a0fb; color: #fff; border: none; border-radius: 6px; font-weight: 600; font-size: 12px; cursor: pointer; }
+  button:hover:not(:disabled) { background: #0d8ee3; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  #log { margin-top: 12px; font-size: 11px; color: #666; min-height: 32px; white-space: pre-wrap; word-break: break-all; }
+  #log.err { color: #d33; }
+  #log.ok { color: #0a0; }
+</style>
+</head>
+<body>
+  <h3>Card News Importer</h3>
+  <p class="desc">로컬 서버에서 PNG 카드를 불러와 프레임으로 붙여넣어요.</p>
+
+  <label>Server URL</label>
+  <input id="url" value="http://localhost:3001" spellcheck="false">
+
+  <div class="row">
+    <div>
+      <label>Columns</label>
+      <input id="cols" type="number" min="1" max="10" value="5">
+    </div>
+  </div>
+
+  <button id="go">Import cards</button>
+  <div id="log">먼저 `npm run server` 로 서버를 켜고, `npm run run` 으로 카드를 만들어 주세요.</div>
+
+<script>
+  const btn = document.getElementById('go');
+  const urlInput = document.getElementById('url');
+  const colsInput = document.getElementById('cols');
+  const log = document.getElementById('log');
+
+  btn.addEventListener('click', () => {
+    btn.disabled = true;
+    log.className = '';
+    log.textContent = '연결 중…';
+    parent.postMessage({
+      pluginMessage: {
+        type: 'import',
+        baseUrl: urlInput.value.trim(),
+        cols: parseInt(colsInput.value, 10) || 5,
+      }
+    }, '*');
+  });
+
+  window.addEventListener('message', (e) => {
+    const m = e.data.pluginMessage;
+    if (!m) return;
+    if (m.type === 'progress') {
+      log.textContent = `${m.i}/${m.total}  ${m.name}`;
+    } else if (m.type === 'done') {
+      log.className = 'ok';
+      log.textContent = `완료 — ${m.count}장 불러왔습니다.`;
+      btn.disabled = false;
+    } else if (m.type === 'error') {
+      log.className = 'err';
+      log.textContent = '실패: ' + m.message;
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

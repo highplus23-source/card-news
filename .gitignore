@@ -1,0 +1,9 @@
+node_modules/
+.env
+output/*.png
+output/*.html
+output/*.json
+output/backgrounds/
+output/archive/
+npm-debug.log
+.DS_Store

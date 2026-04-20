@@ -1,0 +1,12 @@
+{
+  "name": "Card News Importer",
+  "id": "card-news-importer-local",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "networkAccess": {
+    "allowedDomains": ["http://localhost:3001", "http://127.0.0.1:3001"],
+    "reasoning": "Fetches generated card news PNGs from the local card-news pipeline server."
+  }
+}
